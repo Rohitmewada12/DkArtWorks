@@ -1,43 +1,42 @@
 /* ============================================================
-   DK ARTS — DESIGN TOKENS (DARK CINEMATIC ARTIST STUDIO)
-   Main background: #100D0A
-   Secondary background: #19130F
-   Primary text: #F1E4D2 (warm ivory)
-   Secondary text: #BDAE9B
-   Accent orange: #E66A24
-   Deep orange: #B9481F
-   Border: #57483A
-   Paper texture: warm beige and muted cream
+   DK ARTS — DESIGN TOKENS (WARM HANDMADE DRAWING PAPER STUDIO)
+   Main background: #F8F0E5 (Warm ivory cream paper)
+   Secondary background: #F1E5D3 (Warm secondary craft sheet)
+   Primary text: #291B12 (Dark charcoal espresso)
+   Secondary text: #765F49 (Warm muted walnut)
+   Accent orange: #E65312 (Burnt orange)
+   Deep orange: #C9420C (Deep cadmium orange)
+   Border: #D8C0A5 (Deckled paper hairline)
    ============================================================ */
 
 :root {
   /* Backgrounds */
-  --paper: #100d0a;
-  --paper-deep: #19130f;
-  --paper-card: #201813;
-  --paper-surface: #271e17;
-  --ink: #0a0806;
+  --paper: #F8F0E5;
+  --paper-deep: #F1E5D3;
+  --paper-card: #FFFDF9;
+  --paper-surface: #FAF5ED;
+  --ink: #291B12;
 
   /* Paper texture accents */
-  --paper-beige: #ede3ce;
-  --paper-cream: #dfd3bc;
-  --paper-fiber: #c8b99c;
+  --paper-beige: #EDE3CE;
+  --paper-cream: #DFD3BC;
+  --paper-fiber: #C8B99C;
 
   /* Text colors */
-  --fg: #f1e4d2;
-  --fg-soft: #bdae9b;
-  --fg-faint: #847565;
-  --paper-soft: #f1e4d2;
+  --fg: #291B12;
+  --fg-soft: #765F49;
+  --fg-faint: #9E8873;
+  --paper-soft: #FAF5ED;
 
   /* Accents */
-  --orange: #e66a24;
-  --orange-deep: #b9481f;
-  --orange-glow: rgba(230, 106, 36, 0.28);
-  --orange-soft: rgba(230, 106, 36, 0.15);
+  --orange: #E65312;
+  --orange-deep: #C9420C;
+  --orange-glow: rgba(230, 83, 18, 0.28);
+  --orange-soft: rgba(230, 83, 18, 0.15);
 
   /* Legacy & compatibility aliases */
   --seal: var(--orange);
-  --seal-soft: #ef7d38;
+  --seal-soft: #EF7D38;
   --seal-deep: var(--orange-deep);
   --sienna: var(--orange);
   --sienna-soft: var(--seal-soft);
@@ -45,16 +44,16 @@
   --prussian-deep: #141b24;
 
   /* Borders & Rules */
-  --border: #57483a;
-  --border-subtle: rgba(87, 72, 58, 0.55);
-  --line: rgba(241, 228, 210, 0.09);
-  --line-strong: #57483a;
+  --border: #D8C0A5;
+  --border-subtle: rgba(216, 192, 165, 0.6);
+  --line: rgba(41, 27, 18, 0.08);
+  --line-strong: #D8C0A5;
 
   /* Navigation & Footer */
-  --nav-bg: rgba(16, 13, 10, 0.88);
-  --footer-bg: #0c0a07;
-  --footer-fg: #f1e4d2;
-  --footer-fg-soft: #bdae9b;
+  --nav-bg: rgba(248, 240, 229, 0.94);
+  --footer-bg: #F8F0E5;
+  --footer-fg: #291B12;
+  --footer-fg-soft: #765F49;
 
   /* Typography */
   --font-display: "Cormorant Garamond", "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
@@ -102,18 +101,17 @@ body::before {
   background-image: repeating-linear-gradient(180deg,
       transparent 0,
       transparent 37px,
-      rgba(242, 238, 227, 0.035) 38px);
+      rgba(41, 27, 18, 0.025) 38px);
 }
 
-/* Film-grain texture, applied once behind everything — "screen" blend
-   lifts grain out of the black instead of vanishing into it. */
+/* Film-grain texture, applied softly behind everything */
 .grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.5;
-  mix-blend-mode: overlay;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
@@ -389,14 +387,17 @@ code {
 }
 
 .marquee-gold {
-  background: var(--orange);
-  color: #100d0a;
-  font-weight: 600;
+  background: var(--orange, #E65312);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-top: 1px solid rgba(201, 66, 12, 0.3);
+  border-bottom: 1px solid rgba(201, 66, 12, 0.3);
 }
 
 .marquee-navy {
-  background: #19130f;
-  color: var(--fg);
+  background: #F1E5D3;
+  color: #291B12;
+  font-weight: 600;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }

@@ -1,25 +1,25 @@
 /* ============================================================
-   DK ARTS — HERO (DARK CINEMATIC ARTIST STUDIO)
+   DK ARTS — HERO (WARM HANDMADE DRAWING PAPER STUDIO)
    ============================================================ */
 
 .hero {
-  --hero-bg: #100d0a;
-  --hero-heading: #f5ebdd;
-  --hero-description: #d8c8b3;
-  --hero-secondary: #c9b79f;
-  --hero-orange: #e66a24;
-  --hero-border: rgba(201, 183, 159, 0.45);
-  --hero-btn-dark: #211b17;
+  --hero-bg: #F8F0E5;
+  --hero-heading: #291B12;
+  --hero-description: #665342;
+  --hero-secondary: #765F49;
+  --hero-orange: #E65312;
+  --hero-border: #D8C0A5;
+  --hero-btn-dark: #291B12;
 
-  /* Scoped tokens to prevent theme bleed into the dark hero */
-  --paper: #100d0a;
-  --paper-deep: #19130f;
-  --fg: #f5ebdd;
-  --fg-soft: #d8c8b3;
-  --fg-faint: #c9b79f;
-  --orange: #e66a24;
-  --orange-deep: #b9481f;
-  --border: rgba(201, 183, 159, 0.45);
+  /* Scoped tokens */
+  --paper: #F8F0E5;
+  --paper-deep: #F1E5D3;
+  --fg: #291B12;
+  --fg-soft: #765F49;
+  --fg-faint: #9E8873;
+  --orange: #E65312;
+  --orange-deep: #C9420C;
+  --border: #D8C0A5;
 
   position: relative;
   min-height: calc(100vh - 72px);
@@ -49,9 +49,9 @@
   height: 100%;
   object-fit: cover;
   object-position: 75% 25%;
-  filter: grayscale(1) contrast(1.15) brightness(0.65);
-  opacity: 0.09;
-  mix-blend-mode: luminosity;
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+  opacity: 0.12;
+  mix-blend-mode: multiply;
   transform: scale(1.05);
   transition: transform 10s ease;
 }
@@ -66,15 +66,15 @@
   background:
     radial-gradient(
       circle at 70% 35%,
-      rgba(16, 13, 10, 0.35) 0%,
-      rgba(16, 13, 10, 0.8) 55%,
-      #100d0a 90%
+      rgba(248, 240, 229, 0.4) 0%,
+      rgba(248, 240, 229, 0.8) 55%,
+      #F8F0E5 90%
     ),
     linear-gradient(
       180deg,
-      rgba(16, 13, 10, 0.88) 0%,
-      rgba(16, 13, 10, 0.72) 50%,
-      rgba(16, 13, 10, 0.95) 100%
+      rgba(248, 240, 229, 0.9) 0%,
+      rgba(248, 240, 229, 0.72) 50%,
+      rgba(248, 240, 229, 0.95) 100%
     );
 }
 
@@ -83,16 +83,16 @@
     background:
       linear-gradient(
         90deg,
-        rgba(16, 13, 10, 0.94) 0%,
-        rgba(16, 13, 10, 0.84) 48%,
-        rgba(16, 13, 10, 0.42) 82%,
-        rgba(16, 13, 10, 0.75) 100%
+        rgba(248, 240, 229, 0.94) 0%,
+        rgba(248, 240, 229, 0.84) 48%,
+        rgba(248, 240, 229, 0.45) 82%,
+        rgba(248, 240, 229, 0.85) 100%
       ),
       radial-gradient(
         circle at 70% 40%,
-        rgba(16, 13, 10, 0.35) 0%,
-        rgba(16, 13, 10, 0.8) 60%,
-        #100d0a 100%
+        rgba(248, 240, 229, 0.35) 0%,
+        rgba(248, 240, 229, 0.8) 60%,
+        #F8F0E5 100%
       );
   }
 }
@@ -113,7 +113,7 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.28em;
-  color: #C9B79F;
+  color: #765F49;
   pointer-events: none;
   white-space: nowrap;
 }
@@ -195,7 +195,7 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(3.2rem, 6.2vw, 5.4rem);
-  color: #F5EBDD;
+  color: #291B12;
   letter-spacing: -0.015em;
 }
 
@@ -210,7 +210,7 @@
   width: fit-content;
   transform: rotate(-1.5deg);
   margin-top: 0.35rem;
-  text-shadow: 0 2px 14px rgba(230, 106, 36, 0.25);
+  text-shadow: 0 2px 14px rgba(230, 83, 18, 0.25);
 }
 
 .hero-brush-underline {
@@ -220,14 +220,14 @@
   width: 104%;
   height: 22px;
   pointer-events: none;
-  filter: drop-shadow(0 2px 8px rgba(230, 106, 36, 0.4));
+  filter: drop-shadow(0 2px 8px rgba(230, 83, 18, 0.4));
 }
 
 .hero-description {
   font-family: var(--font-body);
   font-size: clamp(1.02rem, 1.3vw, 1.16rem);
   line-height: 1.65;
-  color: #D8C8B3;
+  color: #665342;
   max-width: 44ch;
   margin-top: 0.2rem;
 }
@@ -242,79 +242,79 @@
 
 .btn-brush-orange,
 .hero-actions .btn-brush-orange {
-  background: var(--orange);
-  color: #211B17 !important;
+  background: var(--orange, #E65312);
+  color: #FFFFFF !important;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.98rem;
   padding: 0.9rem 1.8rem;
   border-radius: 3px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--orange, #E65312);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
-  box-shadow: 0 4px 20px rgba(230, 106, 36, 0.35);
+  box-shadow: 0 4px 18px rgba(230, 83, 18, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn-brush-orange svg,
 .hero-actions .btn-brush-orange svg {
-  color: #211B17;
-  stroke: #211B17;
+  color: #FFFFFF;
+  stroke: #FFFFFF;
 }
 
 .btn-brush-orange:hover,
 .hero-actions .btn-brush-orange:hover {
-  background: #f27732;
-  border-color: #f27732;
-  color: #211B17 !important;
+  background: #C9420C;
+  border-color: #C9420C;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(230, 106, 36, 0.5);
+  box-shadow: 0 8px 24px rgba(230, 83, 18, 0.45);
 }
 
 .btn-brush-orange:hover svg,
 .hero-actions .btn-brush-orange:hover svg {
-  color: #211B17;
-  stroke: #211B17;
+  color: #FFFFFF;
+  stroke: #FFFFFF;
 }
 
 .btn-studio-outline,
 .hero-actions .btn-studio-outline {
-  background: rgba(16, 13, 10, 0.6);
-  color: #F5EBDD !important;
+  background: #FFFDF9;
+  color: #291B12 !important;
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
   padding: 0.88rem 1.65rem;
-  border: 1px solid rgba(216, 200, 179, 0.45);
+  border: 1px solid #D8C0A5;
   border-radius: 3px;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
-  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(41, 27, 18, 0.06);
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .btn-studio-outline svg,
 .hero-actions .btn-studio-outline svg {
-  color: #F5EBDD;
-  stroke: #F5EBDD;
+  color: #291B12;
+  stroke: #291B12;
 }
 
 .btn-studio-outline:hover,
 .hero-actions .btn-studio-outline:hover {
-  border-color: #F5EBDD;
-  color: #F5EBDD !important;
-  background: rgba(245, 235, 221, 0.08);
+  border-color: #291B12;
+  color: #291B12 !important;
+  background: #F1E5D3;
   transform: translateY(-2px);
 }
 
 .btn-studio-outline:hover svg,
 .hero-actions .btn-studio-outline:hover svg {
-  color: #F5EBDD;
-  stroke: #F5EBDD;
+  color: #291B12;
+  stroke: #291B12;
 }
 
 .hero-social-strip {
@@ -331,24 +331,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #C9B79F;
+  color: #765F49;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .hero-social-link:hover {
-  color: #F5EBDD;
+  color: #291B12;
 }
 
 .hero-social-divider {
-  color: rgba(201, 183, 159, 0.45);
+  color: #D8C0A5;
 }
 
 .hero-artist-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #C9B79F;
+  color: #765F49;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
@@ -393,10 +393,10 @@
 .art-paper-layer-back {
   position: absolute;
   inset: -6px -12px -14px -8px;
-  background: #c8b99d;
+  background: #d8c2a8;
   transform: rotate(-3.2deg);
   z-index: 2;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 16px 36px rgba(41, 27, 18, 0.18);
   clip-path: polygon(
     1% 3%, 12% 1%, 25% 2%, 38% 0%, 54% 2%, 70% 1%, 86% 3%, 99% 1%,
     98% 15%, 100% 28%, 98% 42%, 99% 59%, 98% 74%, 100% 88%, 98% 98%,
@@ -412,11 +412,11 @@
   background: #ede3ce;
   background-image:
     radial-gradient(#d3c3a7 0.8px, transparent 0.8px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(200, 185, 160, 0.15) 100%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(200, 185, 160, 0.2) 100%);
   background-size: 14px 14px, 100% 100%;
   transform: rotate(1.6deg);
   padding: 1.1rem 1.1rem 1.5rem 1.1rem;
-  box-shadow: 0 22px 50px -10px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 20px 45px -10px rgba(41, 27, 18, 0.22);
   clip-path: polygon(
     0% 2%, 14% 0%, 28% 2%, 44% 1%, 62% 2%, 79% 0%, 93% 2%, 100% 1%,
     99% 16%, 100% 31%, 98% 47%, 100% 63%, 98% 79%, 100% 92%, 99% 99%,
@@ -428,7 +428,7 @@
 
 .hero-composition:hover .art-paper-mount {
   transform: rotate(0.8deg) translateY(-4px);
-  box-shadow: 0 28px 60px -8px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 26px 54px -8px rgba(41, 27, 18, 0.3);
 }
 
 .art-paper-header {
@@ -589,7 +589,7 @@
 .scroll-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 183, 159, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, #D8C0A5, transparent);
 }
 
 .hero-scroll-btn {
@@ -597,7 +597,7 @@
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  color: #C9B79F;
+  color: #765F49;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.12em;
@@ -606,14 +606,14 @@
 }
 
 .hero-scroll-btn:hover {
-  color: #F5EBDD;
+  color: #291B12;
   transform: translateY(2px);
 }
 
 .mouse-indicator {
   width: 18px;
   height: 28px;
-  border: 1.5px solid rgba(201, 183, 159, 0.45);
+  border: 1.5px solid #D8C0A5;
   border-radius: 12px;
   display: flex;
   justify-content: center;

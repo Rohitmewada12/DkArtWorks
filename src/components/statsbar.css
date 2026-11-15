@@ -1,5 +1,5 @@
 /* ============================================================
-   DK ARTS — STATISTICS STRIP (DARK STUDIO PALETTE)
+   DK ARTS — STATISTICS STRIP (WARM HANDMADE DRAWING PAPER)
    ============================================================ */
 
 .stats-bar {
@@ -31,8 +31,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(230, 106, 36, 0.1);
-  border: 1px solid rgba(230, 106, 36, 0.25);
+  background: rgba(230, 83, 18, 0.12);
+  border: 1px solid rgba(230, 83, 18, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,7 +42,7 @@
 
 .stat-item:hover .stat-icon-wrap {
   transform: translateY(-2px);
-  background: rgba(230, 106, 36, 0.18);
+  background: rgba(230, 83, 18, 0.22);
   border-color: var(--orange);
 }
 

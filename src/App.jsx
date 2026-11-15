@@ -17,7 +17,6 @@ import Faq from "./components/Faq.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
-import TornDivider from "./components/TornDivider.jsx";
 import PhotoGuideModal from "./components/PhotoGuideModal.jsx";
 import { BookingProvider } from "./context/BookingContext.jsx";
 import BookingModal from "./components/booking/BookingModal.jsx";
@@ -46,20 +45,9 @@ export default function App() {
         <StatsBar />
         <Marquee tone="gold" />
 
-        {/* Torn Deckled Paper transition: Dark Studio -> Warm Drawing Paper */}
-        <TornDivider from="dark" to="light" darkColor="#100d0a" paperColor="#f5efe4" />
-
         <BeforeAfter />
         <Gallery />
-
-        {/* Torn Deckled Paper transition: Warm Drawing Paper -> Dark Reels Cinema */}
-        <TornDivider from="light" to="dark" paperColor="#f5efe4" darkColor="#100c09" />
-
         <Reels />
-
-        {/* Torn Deckled Paper transition: Dark Reels Cinema -> Warm Process Studio */}
-        <TornDivider from="dark" to="light" darkColor="#100c09" paperColor="#F8F0E5" />
-
         <Process />
         <Pricing onOpenPhotoGuide={() => setIsPhotoGuideOpen(true)} />
         <Testimonials />

@@ -6,7 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(16, 13, 10, 0.92);
+  background: rgba(248, 240, 229, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -55,7 +55,7 @@
   font-weight: 600;
   font-size: 1.35rem;
   letter-spacing: 0.01em;
-  color: #f1e4d2;
+  color: #291B12;
 }
 
 .nav-brand-subtitle {
@@ -63,7 +63,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #bdae9b;
+  color: #765F49;
 }
 
 /* ============================================================
@@ -81,18 +81,18 @@
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
-  color: #bdae9b;
+  color: #765F49;
   letter-spacing: 0.01em;
   padding: 0.4rem 0.15rem;
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
-  color: #f1e4d2;
+  color: #291B12;
 }
 
 .nav-links a.active {
-  color: #f1e4d2;
+  color: #291B12;
   font-weight: 600;
 }
 
