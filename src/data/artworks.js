@@ -241,6 +241,16 @@ const artworks = [
   // COMMISSION — Masterpiece commissions at top
   // ----------------------------------------------------------
   {
+    id: 36,
+    order: 22,
+    title: "Commission — Streetwear Portrait",
+    category: "Commission",
+    medium: "Graphite on paper",
+    description: "Detailed graphite portrait commission capturing textured hair, jacket folds, and fine highlights.",
+    image: "/gallery/commission-portrait-205244.jpg",
+    thumb: "/gallery/thumbs/commission-portrait-205244.jpg",
+  },
+  {
     id: 33,
     order: 25,
     title: "Commission — Wedding Couple",
@@ -249,6 +259,16 @@ const artworks = [
     description: "Commemorative framed wedding portrait of bride and groom in traditional ceremonial attire.",
     image: "/gallery/commission-wedding-couple.jpg",
     thumb: "/gallery/thumbs/commission-wedding-couple.jpg",
+  },
+  {
+    id: 35,
+    order: 26,
+    title: "Commission — Casual Portrait",
+    category: "Commission",
+    medium: "Graphite on paper",
+    description: "Custom commissioned graphite portrait with natural expression and crisp shirt collar shading.",
+    image: "/gallery/commission-portrait-205151.jpg",
+    thumb: "/gallery/thumbs/commission-portrait-205151.jpg",
   },
   {
     id: 23,
