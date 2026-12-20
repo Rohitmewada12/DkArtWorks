@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-// IntroTitleCard can be re-enabled later when ready:
-// import IntroTitleCard from "./components/IntroTitleCard.jsx";
+import IntroTitleCard from "./components/IntroTitleCard.jsx";
 import CursorDot from "./components/CursorDot.jsx";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
@@ -35,7 +34,7 @@ export default function App() {
 
   return (
     <BookingProvider>
-      {/* Intro video overlay temporarily removed; can be re-enabled later: <IntroTitleCard /> */}
+      <IntroTitleCard />
       <div className="grain" aria-hidden="true" />
       <CursorDot />
       <Nav />

@@ -7,6 +7,7 @@ export default function IntroTitleCard() {
   const [active, setActive] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [blockedByPolicy, setBlockedByPolicy] = useState(false);
   const [progress, setProgress] = useState(0);
   const videoRef = useRef(null);
 
@@ -31,20 +32,24 @@ export default function IntroTitleCard() {
     document.body.style.overflow = "hidden";
 
     // Default sound to ON: attempt unmuted playback
-    if (videoRef.current) {
-      videoRef.current.muted = false;
-      const playPromise = videoRef.current.play();
+    const video = videoRef.current;
+    if (video) {
+      video.muted = false;
+      video.volume = 1;
+      const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
             setIsMuted(false);
+            setBlockedByPolicy(false);
           })
           .catch(() => {
-            // If browser policy blocks unmuted autoplay without interaction,
-            // fallback to muted and auto-unmute on first click/touch
+            // If browser autoplay policy blocks unmuted playback before interaction,
+            // start muted and unmute automatically on the very first user gesture.
             if (videoRef.current) {
               videoRef.current.muted = true;
               setIsMuted(true);
+              setBlockedByPolicy(true);
               videoRef.current.play().catch(() => {});
             }
           });
@@ -52,13 +57,19 @@ export default function IntroTitleCard() {
     }
 
     // Unmute on first user gesture if browser blocked unmuted autoplay
-    const handleFirstGesture = () => {
+    const handleFirstGesture = (e) => {
+      if (e.target?.closest?.(".intro-sound-btn") || e.target?.closest?.(".intro-skip-btn")) {
+        return;
+      }
       if (videoRef.current && videoRef.current.muted) {
         videoRef.current.muted = false;
+        videoRef.current.volume = 1;
         setIsMuted(false);
+        setBlockedByPolicy(false);
       }
     };
-    window.addEventListener("pointerdown", handleFirstGesture, { once: true });
+    window.addEventListener("click", handleFirstGesture, { once: true });
+    window.addEventListener("touchstart", handleFirstGesture, { once: true, passive: true });
     window.addEventListener("keydown", handleFirstGesture, { once: true });
 
     // Allow user to dismiss with Escape
@@ -70,7 +81,8 @@ export default function IntroTitleCard() {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", handleFirstGesture);
+      window.removeEventListener("click", handleFirstGesture);
+      window.removeEventListener("touchstart", handleFirstGesture);
       window.removeEventListener("keydown", handleFirstGesture);
     };
   }, []);
@@ -80,6 +92,10 @@ export default function IntroTitleCard() {
     if (!videoRef.current) return;
     const next = !isMuted;
     videoRef.current.muted = next;
+    if (!next) {
+      videoRef.current.volume = 1;
+      setBlockedByPolicy(false);
+    }
     setIsMuted(next);
   };
 
@@ -131,9 +147,8 @@ export default function IntroTitleCard() {
         <div className="intro-video-frame">
           <video
             ref={videoRef}
-            src="/videos/reel-3.mp4"
+            src="/videos/intro-video.mp4"
             className="intro-video-element"
-            autoPlay
             playsInline
             muted={isMuted}
             onTimeUpdate={handleTimeUpdate}
@@ -153,7 +168,7 @@ export default function IntroTitleCard() {
             {isMuted ? (
               <>
                 <VolumeX size={15} strokeWidth={2} />
-                <span>Sound Off</span>
+                <span>{blockedByPolicy ? "Tap for Sound" : "Sound Off"}</span>
               </>
             ) : (
               <>
