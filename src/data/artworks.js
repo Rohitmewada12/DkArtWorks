@@ -117,6 +117,26 @@ const artworks = [
   // PAINTING — Curated vibrant masterworks at top
   // ----------------------------------------------------------
   {
+    id: 39,
+    order: 9,
+    title: "Lord Ganesha — Devotional Portrait",
+    category: "Painting",
+    medium: "Colour pencil on paper",
+    description: "Vibrant half-profile devotional portrait of Lord Ganesha with intricate crown, tilak, and sacred ornamentation.",
+    image: "/gallery/painting-ganesha-colour.jpg",
+    thumb: "/gallery/thumbs/painting-ganesha-colour.jpg",
+  },
+  {
+    id: 37,
+    order: 10,
+    title: "Anime Portrait — Satoru Gojo",
+    category: "Painting",
+    medium: "Charcoal & Acrylic on Paper",
+    description: "Dramatic monochrome anime artwork of Satoru Gojo in sunglasses with high-contrast highlights.",
+    image: "/gallery/painting-gojo-anime.jpg",
+    thumb: "/gallery/thumbs/painting-gojo-anime.jpg",
+  },
+  {
     id: 32,
     order: 11,
     title: "Anime Cartoon — Sukuna",
@@ -240,6 +260,16 @@ const artworks = [
   // ----------------------------------------------------------
   // COMMISSION — Masterpiece commissions at top
   // ----------------------------------------------------------
+  {
+    id: 38,
+    order: 21,
+    title: "Commission — Child Portrait",
+    category: "Commission",
+    medium: "Graphite on paper",
+    description: "Heartwarming custom graphite portrait of a young boy with delicate facial shading and shirt details.",
+    image: "/gallery/commission-portrait-boy.jpg",
+    thumb: "/gallery/thumbs/commission-portrait-boy.jpg",
+  },
   {
     id: 36,
     order: 22,
